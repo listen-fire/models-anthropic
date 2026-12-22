@@ -1,0 +1,58 @@
+{
+  "name": "@lf/models-anthropic-module",
+  "private": true,
+  "version": "0.1.0",
+  "publishTo": "ghcr.io/listen-fire/models-anthropic",
+  "license": "Apache-2.0",
+  "description": "The models role filled by Anthropic's Messages API (`models=@lf/anthropic`): a TypeScript module the module kit builds into a WebAssembly component.",
+  "engines": {
+    "node": ">=24.20.0 <25"
+  },
+  "scripts": {
+    "code:type-check": "tsc --pretty --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "build:component": "lf-build-component"
+  },
+  "type": "commonjs",
+  "lf": {
+    "name": "@lf/anthropic",
+    "role": "models",
+    "component": "dist/models-anthropic.wasm",
+    "reaches": [
+      "api.anthropic.com"
+    ],
+    "kit": {
+      "fake": [
+        "node",
+        "--require",
+        "tsx/cjs",
+        "__test__/serve_fake.ts"
+      ],
+      "settings": {
+        "api_key": "kit-test-key-not-real"
+      },
+      "onlyReads": [
+        {
+          "method": "POST",
+          "path": "/v1/messages"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@listen-fire/engine-contracts": "^0.18.0",
+    "@listen-fire/module-kit": "^0.18.0",
+    "@listen-fire/module-runtime": "^0.13.0",
+    "@types/jest": "29.5.14",
+    "@types/node": "20.16.5",
+    "componentize-qjs": "0.6.1",
+    "esbuild": "0.27.4",
+    "tsx": "4.21.0",
+    "typescript": "5.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/listen-fire/models-anthropic.git",
+    "directory": "modules/models-anthropic"
+  }
+}
